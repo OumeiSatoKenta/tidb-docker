@@ -1,0 +1,23 @@
+# PD Configuration for Development
+
+[replication]
+# レプリカ数（開発環境では3推奨、最小1）
+max-replicas = 3
+
+# リーダーのスケジュール速度制限
+leader-schedule-limit = 4
+
+# リージョンのスケジュール速度制限
+region-schedule-limit = 2048
+
+[schedule]
+# スケジューラの最大リトライ回数
+max-store-down-time = "30m"
+
+# 高速スケジューリング（開発環境用）
+high-space-ratio = 0.7
+low-space-ratio = 0.8
+
+[log]
+# ログレベル: debug, info, warn, error
+level = "info"
