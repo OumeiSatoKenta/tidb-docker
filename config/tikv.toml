@@ -1,0 +1,24 @@
+[storage]
+# データディレクトリ
+data-dir = "/data"
+
+[server]
+# gRPCメッセージの最大サイズ
+grpc-concurrency = 4
+grpc-raft-conn-num = 1
+
+[raftstore]
+# Raftログの適用スレッド数
+apply-pool-size = 2
+store-pool-size = 2
+
+# リージョンのｎ分割しきい値（開発環境では小さめに設定）
+region-split-check-diff = "6MiB"
+
+[rocksdb]
+# RocksDBの最大バックグラウンドジョブ数
+max-background-jobs = 4
+
+[log]
+# ログレベル：trace, debug, info, warn, error
+level = "info"
