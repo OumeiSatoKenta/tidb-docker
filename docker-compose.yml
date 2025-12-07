@@ -73,8 +73,8 @@ services:
       - tikv2_data:/data
       - ./config/tikv.toml:/tikv.toml
     command:
-      - --addr=0.0.0.0:20162
-      - --advertise-addr=tikv0:20162
+      - --addr=0.0.0.0:20160
+      - --advertise-addr=tikv2:20160
       - --data-dir=/data
       - --pd=pd0:2379
       - --config=/tikv.toml
@@ -83,6 +83,56 @@ services:
       - tidb-network
     depends_on:
       - pd0
+    restart: unless-stopped
+
+  tidb0:
+    image: pingcap/tidb:${TIDB_VERSION:-v8.5.0}
+    container_name: tidb-tidb0
+    ports:
+      - "${TIDB0_PORT:-4000}:4000"
+      - "${TIDB0_STATUS_PORT:-10080}:10080"
+    volumes:
+      - ./config/tidb.toml:/tidb.toml
+    command:
+      - --advertise-address=tidb0
+      - --store=tikv
+      - --path=pd0:2379
+      - --config=/tidb.toml
+      - --log-file=
+    environment:
+      - TIDB_ROOT_PASSWORD=${TIDB_ROOT_PASSWORD:-}
+    networks:
+      - tidb-network
+    depends_on:
+      - pd0
+      - tikv0
+      - tikv1
+      - tikv2
+    restart: unless-stopped
+
+  tidb1:
+    image: pingcap/tidb:${TIDB_VERSION:-v8.5.0}
+    container_name: tidb-tidb1
+    ports:
+      - "${TIDB1_PORT:-4001}:4000"
+      - "${TIDB1_STATUS_PORT:-10081}:10080"
+    volumes:
+      - ./config/tidb.toml:/tidb.toml
+    command:
+      - --advertise-address=tidb1
+      - --store=tikv
+      - --path=pd0:2379
+      - --config=/tidb.toml
+      - --log-file=
+    environment:
+      - TIDB_ROOT_PASSWORD=${TIDB_ROOT_PASSWORD:-}
+    networks:
+      - tidb-network
+    depends_on:
+      - pd0
+      - tikv0
+      - tikv1
+      - tikv2
     restart: unless-stopped
 
 networks:

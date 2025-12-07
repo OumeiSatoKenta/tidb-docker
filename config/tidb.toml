@@ -1,0 +1,19 @@
+[performance]
+# 最大プロセス数
+max-procs = 0
+
+# TCPキープアライブ
+tcp-keep-alive = true
+
+[prepared-plan-cache]
+# プリペアドステートメントのキャッシュ有効化
+enabled = true
+capacity = 100
+
+[tikv-client]
+# gRPC接続プールサイズ
+grpc-connection-count = 4
+
+[log]
+# ログレベル: debug, info, warn, error, fatal
+level = "info"
